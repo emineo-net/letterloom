@@ -8,6 +8,31 @@
 window.letterLoom = window.letterLoom || {};
 
 /* ================================================================
+   Sprunglinks innerhalb derselben Seite (z. B. "letterloom#faq")
+   ----------------------------------------------------------------
+   Wegen <base href> zeigen relative Hash-Links auf einen Pfad.
+   Blazors Router aktualisiert dann nur die URL, scrollt aber nicht.
+   Daher in der Capture-Phase abfangen, bevor Blazor den Klick sieht.
+   ================================================================ */
+window.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="#"]') : null;
+    if (!a || a.target === '_blank') return;
+
+    var url = new URL(a.href, document.baseURI);
+    if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
+
+    var el = document.getElementById(decodeURIComponent(url.hash.substring(1)));
+    if (!el) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(history.state, '', url.href);
+}, true);
+
+/* ================================================================
    Theme
    ================================================================ */
 
@@ -92,8 +117,10 @@ window.letterLoom.openCheckout = function (config) {
             items: [{ priceId: config.priceId, quantity: 1 }],
             settings: {
                 // {transaction_id} wird von Paddle automatisch ersetzt.
-                successUrl: window.location.origin +
-                    '/purchase/success?transaction_id={transaction_id}'
+                // Relativ zu <base href>, damit es auch unter einem Unterpfad
+                // (GitHub Pages: /letterloom/) funktioniert.
+                successUrl: new URL('purchase/success', document.baseURI).href +
+                    '?transaction_id={transaction_id}'
             }
         });
 

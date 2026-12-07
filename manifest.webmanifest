@@ -1,6 +1,6 @@
 {
-  "name": "NetAi.LetterLoom.Web",
-  "short_name": "NetAi.LetterLoom.Web",
+  "name": "NetAi",
+  "short_name": "NetAi",
   "id": "./",
   "start_url": "./",
   "display": "standalone",

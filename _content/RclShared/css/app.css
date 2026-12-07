@@ -687,6 +687,158 @@ textarea.form-control {
 }
 
 /* ================================================================
+   Toast-Verlauf (Glocke in der Sidebar, Panel per app.js)
+   ================================================================ */
+.toast-history-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: var(--app-sidebar-fg);
+    padding: 4px 6px;
+    border-radius: 8px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+
+    .toast-history-btn:hover {
+        background: rgba(255, 255, 255, .08);
+        color: #fff;
+    }
+
+    .app-brand .toast-history-btn i {
+        color: inherit;
+        font-size: 17px;
+    }
+
+.toast-history-count {
+    position: absolute;
+    top: -4px;
+    inset-inline-end: -6px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 17px;
+    text-align: center;
+}
+
+    .toast-history-count[hidden] {
+        display: none;
+    }
+
+.toast-history-panel {
+    position: fixed;
+    top: 64px;
+    inset-inline-start: 20px;
+    z-index: 10001;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--app-surface);
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-sm);
+    box-shadow: var(--app-shadow-lg);
+    font-size: 13px;
+}
+
+    .toast-history-panel[hidden] {
+        display: none;
+    }
+
+.toast-history-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--app-border);
+}
+
+.toast-history-title {
+    font-weight: 600;
+    margin-inline-end: auto;
+}
+
+.toast-history-list {
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.toast-history-empty {
+    padding: 18px 10px;
+    text-align: center;
+    color: var(--app-text-muted);
+}
+
+.toast-history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-inline-start: 3px solid var(--app-accent);
+}
+
+    .toast-history-item + .toast-history-item {
+        margin-top: 4px;
+    }
+
+    .toast-history-item:hover {
+        background: var(--app-bg);
+    }
+
+    .toast-history-item i {
+        margin-top: 2px;
+        color: var(--app-accent);
+    }
+
+    .toast-history-item.success {
+        border-inline-start-color: #22c55e;
+    }
+
+        .toast-history-item.success i {
+            color: #22c55e;
+        }
+
+    .toast-history-item.error {
+        border-inline-start-color: #ef4444;
+    }
+
+        .toast-history-item.error i {
+            color: #ef4444;
+        }
+
+    .toast-history-item.warning {
+        border-inline-start-color: #f59e0b;
+    }
+
+        .toast-history-item.warning i {
+            color: #f59e0b;
+        }
+
+.toast-history-body {
+    min-width: 0;
+}
+
+.toast-history-time {
+    font-size: 11px;
+    color: var(--app-text-muted);
+}
+
+.toast-history-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+}
+
+/* ================================================================
    Modal / Bootstrap-Modal / SkillTagModal
    ================================================================ */
 .modal-content {

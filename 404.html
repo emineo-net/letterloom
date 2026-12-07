@@ -4,7 +4,8 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>LetterLoom</title>
+    <title>NetAi</title>
+    <meta name="description" content="NetAi - practical AI tools for Windows and .NET: LetterLoom cover letter app and open-source build tools under MIT."/>
     <base href="/letterloom/"/>
 
     <!-- ============================================================
@@ -65,30 +66,51 @@
     <link rel="stylesheet" href="css/app-web.css"/>
 
     <link rel="icon" type="image/png" href="favicon.png"/>
+
+    <!-- .NET 10: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.ivq0cl49kb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8vcP9WNAUYjAPC3rw8xTrOIlzcHK2xt0V9yERTNFcRE=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ivq0cl49kb.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.6ilbvndvcf.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.ivq0cl49kb.js": "sha256-8vcP9WNAUYjAPC3rw8xTrOIlzcHK2xt0V9yERTNFcRE=",
+    "./_framework/dotnet.js": "sha256-8vcP9WNAUYjAPC3rw8xTrOIlzcHK2xt0V9yERTNFcRE=",
+    "./_framework/dotnet.native.6ilbvndvcf.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.native.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
+  }
+}</script>
 </head>
 <body>
-    <div id="app">
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-            <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Loading...</span>
-            </div>
+<div id="app">
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
         </div>
     </div>
+</div>
 
-    <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
-        Ein unerwarteter Fehler ist aufgetreten.
-        <a href="." class="reload">Neu laden</a>
-        <span class="dismiss">🗙</span>
-    </div>
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    Ein unerwarteter Fehler ist aufgetreten.
+    <a href="." class="reload">Neu laden</a>
+    <span class="dismiss">🗙</span>
+</div>
 
-    <!-- Paddle v2 (Checkout) -->
-    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<!-- Paddle v2 (Checkout) -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 
+<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture) -->
+<script src="js/web-interop.js"></script>
 
-
-    <!-- LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture) -->
-    <script src="js/web-interop.js"></script>
-
-    <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
+<script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
 </body>
 </html>

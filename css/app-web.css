@@ -2085,3 +2085,229 @@ section[id] {
         direction: rtl;
     }
 
+
+
+/* ================================================================
+   Portfolio (NetAi): Produktkarten, Preisraster, Open-Source-Detailseiten
+   ================================================================ */
+
+.web-portfolio-hero {
+    max-width: 760px;
+}
+
+.web-hero-compact {
+    padding: 48px 0 40px;
+}
+
+.web-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--app-text-muted);
+    text-decoration: none;
+}
+
+    .web-back-link:hover {
+        color: var(--app-accent);
+    }
+
+.web-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.web-product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    padding: 28px 26px;
+    box-shadow: var(--app-shadow-sm);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+    .web-product-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--app-shadow-md);
+        border-color: var(--app-accent);
+    }
+
+    .web-product-card.is-soon {
+        border-style: dashed;
+        opacity: .8;
+    }
+
+        .web-product-card.is-soon:hover {
+            transform: none;
+            border-color: var(--app-border);
+            box-shadow: var(--app-shadow-sm);
+        }
+
+    .web-product-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+.web-product-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.web-product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--app-accent);
+    white-space: nowrap;
+}
+
+    .web-product-price small {
+        margin-left: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--app-text-muted);
+    }
+
+.web-product-flag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--app-accent-soft);
+    color: var(--app-accent-hover);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.web-product-tagline {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.web-product-summary {
+    color: var(--app-text-muted);
+    font-size: 14px;
+}
+
+.web-product-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 16px;
+    font-size: 14px;
+}
+
+    .web-product-highlights li {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    .web-product-highlights i {
+        color: #16a34a;
+    }
+
+.web-product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+    .web-product-tags span {
+        padding: 2px 9px;
+        border: 1px solid var(--app-border);
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--app-text-muted);
+    }
+
+.web-product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.web-price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+    .web-price-grid .web-pricing-card {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+    }
+
+.web-pricing-card.is-soon {
+    border: 2px dashed var(--app-border);
+    box-shadow: none;
+    opacity: .85;
+}
+
+    .web-pricing-card.is-soon .web-pricing-amount {
+        font-size: 28px;
+    }
+
+.web-code {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: var(--app-radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 10px 0 18px;
+}
+
+    .web-code code {
+        color: inherit;
+        background: none;
+        padding: 0;
+        white-space: pre;
+    }
+
+[data-theme="dark"] .web-code {
+    background: #020617;
+    border: 1px solid var(--app-border);
+}
+
+.web-check-list {
+    list-style: none;
+    padding: 0;
+}
+
+    .web-check-list li {
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 10px;
+    }
+
+        .web-check-list li::before {
+            content: "\F26E";
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #16a34a;
+        }
+
+.web-numbered li {
+    margin-bottom: 10px;
+}
+.web-prose h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 40px 0 12px;
+}
+
+    .web-prose h2:first-child {
+        margin-top: 0;
+    }
